@@ -259,7 +259,7 @@ fun DetailScreen(
                         }
                         if (!entry.isDir) {
                             Text(
-                                entry.size.humanSize(),
+                                formatBytes(entry.size),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -270,6 +270,17 @@ fun DetailScreen(
             }
         }
     }
+}
+
+private fun formatBytes(bytes: Long): String {
+    var v = bytes.toDouble()
+    var unit = "B"
+    for (u in arrayOf("KB", "MB", "GB", "TB")) {
+        if (v < 1024) break
+        v /= 1024
+        unit = u
+    }
+    return if (unit == "B") "${v.toLong()} $unit" else "%.1f %s".format(v, unit)
 }
 
 private fun resolveLocal(app: MochiArcApp, uri: String): File? {
