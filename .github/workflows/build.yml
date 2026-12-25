@@ -68,13 +68,20 @@ jobs:
           # variables override the makefile ones, so provide the full flag set.
           # -Werror is dropped (NDK clang is newer than the project's baseline).
           cd 7zsrc/CPP/7zip/Bundles/Alone2
+          # Link line from 7zip_gcc.mak hardcodes -lpthread -ldl; bionic has no
+          # libpthread.a, so provide an empty static archive as a link stub.
+          STUBDIR="$PWD/../../stub"
+          mkdir -p "$STUBDIR"
+          printf '' > "$STUBDIR/empty.c"
+          "$BIN/aarch64-linux-android24-clang" --target=aarch64-linux-android24 -c -o "$STUBDIR/empty.o" "$STUBDIR/empty.c"
+          "$BIN/llvm-ar" rcs "$STUBDIR/libpthread.a" "$STUBDIR/empty.o"
           make -f ../../cmpl_gcc_arm64.mak -j"$(nproc)" \
             CC="$BIN/aarch64-linux-android24-clang" \
             CXX="$BIN/aarch64-linux-android24-clang++" \
             CFLAGS_WARN_WALL="" \
             CFLAGS="$COMMON -c -o \$@" \
             CXXFLAGS="$COMMON -std=c++17 -c -o \$@" \
-            LDFLAGS="$TARGET_FLAGS -Wl,--unresolved-symbols=ignore-in-object-files" > build.log 2>&1 || { echo '--- 7zz build failed ---'; tail -n 160 build.log; exit 1; }
+            LDFLAGS="$TARGET_FLAGS -L$STUBDIR" > build.log 2>&1 || { echo '--- 7zz build failed ---'; tail -n 160 build.log; exit 1; }
           echo '--- 7zz build ok ---'
           # out/ lives at the workspace root; from Alone2 we are 5 levels down.
           WS="$(cd ../../../../../ && pwd)"
