@@ -130,8 +130,6 @@ object TarGzip {
  */
 class TarReader(input: InputStream) {
 
-    private const val BLOCK = 512
-
     private val dis = DataInputStream(input)
     private val head = ByteArray(BLOCK)
     private val scratch = ByteArray(64 * 1024)
