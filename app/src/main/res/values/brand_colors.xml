@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand palette lives in Color.kt; these entries name the non-scheme brand swatches. -->
+    <color name="brand_background">#17181C</color>
+    <color name="brand_lid">#FF6B35</color>
+    <color name="brand_body">#F4F1EA</color>
+</resources>

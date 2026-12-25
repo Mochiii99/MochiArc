@@ -1,0 +1,20 @@
+# Build outputs
+build/
+*/build/
+.gradle/
+.idea/
+*.iml
+local.properties
+
+# Keystore & secrets
+*.keystore
+*.jks
+keystore.properties
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 7zz binary is injected by CI into assets (not committed)
+app/src/main/assets/7zz/7zz_arm64
+!app/src/main/assets/7zz/.gitkeep

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MochiArc brand mark: rounded graphite tile, orange archive lid, cream body, letter M. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+    <path
+        android:fillColor="#17181C"
+        android:pathData="M112,0L400,0C458.1,0 512,53.9 512,112L512,400C512,458.1 458.1,512 400,512L112,512C53.9,512 0,458.1 0,400L0,112C0,53.9 53.9,0 112,0Z" />
+    <path
+        android:fillColor="#FF6B35"
+        android:pathData="M108,112L404,112C410.6,112 416,117.4 416,124L416,172C416,178.6 410.6,184 404,184L108,184C101.4,184 96,178.6 96,172L96,124C96,117.4 101.4,112 108,112Z" />
+    <path
+        android:fillColor="#F4F1EA"
+        android:pathData="M120,204L392,204L392,388C392,394.6 386.6,400 380,400L132,400C125.4,400 120,394.6 120,388Z" />
+    <path
+        android:fillColor="#17181C"
+        android:pathData="M176,352L176,248L212,248L256,296L300,248L336,248L336,352L300,352L300,300L256,348L212,300L212,352Z" />
+</vector>

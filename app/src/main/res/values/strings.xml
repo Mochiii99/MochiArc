@@ -1,0 +1,108 @@
+<resources>
+    <string name="app_name">MochiArc</string>
+
+    <!-- Bottom navigation -->
+    <string name="tab_arsip">Arsip</string>
+    <string name="tab_buat">Buat</string>
+    <string name="tab_tugas">Tugas</string>
+    <string name="tab_setelan">Setelan</string>
+
+    <!-- Share sheet labels -->
+    <string name="share_label_extract">Ekstrak dengan MochiArc</string>
+    <string name="share_label_create">Buat arsip dengan MochiArc</string>
+
+    <!-- Arsip (home) -->
+    <string name="home_recent_title">Baru ditambahkan</string>
+    <string name="home_shared_title">Berkas bersama</string>
+    <string name="home_pick_archive">Pilih arsip</string>
+    <string name="home_pick_batch">Pilih banyak (batch)</string>
+    <string name="home_from_url">Ekstrak dari URL</string>
+    <string name="home_empty_title">Belum ada arsip</string>
+    <string name="home_empty_msg">Pilih arsip dari file manager, bagikan berkas ke MochiArc, atau ekstrak dari URL.</string>
+    <string name="home_url_hint">Tautan arsip (mendukung .v01, .001, part1.rar)</string>
+    <string name="home_url_go">Unduh &amp; ekstrak</string>
+
+    <!-- Archive detail -->
+    <string name="detail_entries">Isi arsip</string>
+    <string name="detail_files">%1$d berkas</string>
+    <string name="detail_size">%1$s</string>
+    <string name="detail_encrypted">Terenkripsi</string>
+    <string name="detail_multi_volume">Multi-volume</string>
+    <string name="detail_password">Kata sandi arsip</string>
+    <string name="detail_password_hint">Kosongkan bila tidak ada</string>
+    <string name="detail_extract">Ekstrak</string>
+    <string name="detail_test">Uji integritas</string>
+    <string name="detail_repair">Perbaiki</string>
+    <string name="detail_share">Bagikan arsip</string>
+    <string name="detail_dest">Pilih tujuan ekstrak</string>
+    <string name="detail_background">Jalankan di latar belakang</string>
+    <string name="detail_skip_existing">Lewati berkas yang sudah ada</string>
+    <string name="detail_select_entries">Ekstrak pilihan saja</string>
+    <string name="detail_selected">%1$d dipilih</string>
+
+    <!-- Create -->
+    <string name="create_sources">Berkas sumber</string>
+    <string name="create_pick">Pilih berkas</string>
+    <string name="create_add_more">Tambah</string>
+    <string name="create_format">Format arsip</string>
+    <string name="create_format_7z">7z</string>
+    <string name="create_format_zip">ZIP</string>
+    <string name="create_level">Level kompresi</string>
+    <string name="create_level_fast">Cepat</string>
+    <string name="create_level_balanced">Seimbang</string>
+    <string name="create_level_best">Terbaik</string>
+    <string name="create_password">Kata sandi</string>
+    <string name="create_password_aes">Enkripsi AES-256</string>
+    <string name="create_split">Potong menjadi volume</string>
+    <string name="create_split_size">Ukuran volume (MB)</string>
+    <string name="create_name">Nama arsip</string>
+    <string name="create_dest">Folder tujuan</string>
+    <string name="create_run">Buat arsip</string>
+    <string name="create_background">Lanjut di latar belakang</string>
+    <string name="create_result">Arsip dibuat</string>
+
+    <!-- Tasks -->
+    <string name="tasks_active">Berjalan</string>
+    <string name="tasks_finished">Selesai</string>
+    <string name="tasks_cancel">Batalkan</string>
+    <string name="tasks_resume">Lanjutkan</string>
+    <string name="tasks_retry">Ulangi</string>
+    <string name="tasks_clear">Bersihkan selesai</string>
+    <string name="tasks_empty_title">Tidak ada tugas</string>
+    <string name="tasks_empty_msg">Tugas ekstrak atau buat arsip akan muncul di sini.</string>
+    <string name="tasks_batch_note">Batch: tiap arsip diekstrak ke folder bernama judulnya</string>
+
+    <!-- Settings -->
+    <string name="settings_theme">Tampilan</string>
+    <string name="settings_theme_system">Ikuti sistem</string>
+    <string name="settings_theme_light">Muda</string>
+    <string name="settings_theme_dark">Gelap</string>
+    <string name="settings_default_dest">Folder tujuan default</string>
+    <string name="settings_pick_tree">Pilih folder</string>
+    <string name="settings_default_format">Format default</string>
+    <string name="settings_engine">Mesin 7z</string>
+    <string name="settings_engine_ok">7zz tersedia</string>
+    <string name="settings_engine_no">Tidak tersedia di perangkat ini (ZIP &amp; TAR tetap berfungsi)</string>
+    <string name="settings_about">Tentang</string>
+    <string name="settings_about_body">MochiArc v0.1.0 — pengarsip Android: 7z, ZIP (AES-256), RAR, tar/gz. Mesin 7-Zip (Unlicense) di-build untuk Android; ZIP via zip4j (BSD-4). Baca RAR: non-komersial.</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_tasks">Tugas arsip</string>
+    <string name="notif_channel_results">Hasil</string>
+    <string name="notif_running">Memproses arsip</string>
+    <string name="notif_done">Selesai</string>
+    <string name="notif_failed">Gagal</string>
+    <string name="notif_cancel">Batalkan</string>
+    <string name="notif_open">Buka</string>
+
+    <!-- Misc -->
+    <string name="snack_copied">Berkas disalin ke MochiArc</string>
+    <string name="snack_task_started">Tugas dimulai</string>
+    <string name="snack_task_failed">Tugas gagal</string>
+    <string name="snack_shared">Siap dibagikan</string>
+    <string name="error_unsupported">Format tidak didukung</string>
+    <string name="error_no_7z">Mesin 7z tidak tersedia di perangkat ini</string>
+    <string name="loading">Memuat…</string>
+    <string name="cancel">Batal</string>
+    <string name="ok">OK</string>
+</resources>

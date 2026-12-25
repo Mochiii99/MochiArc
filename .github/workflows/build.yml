@@ -1,0 +1,137 @@
+# MochiArc CI
+# Job 1: cross-compile 7zz (7-Zip console) for Android aarch64 using NDK clang.
+# Job 2: unit-test the pure-JVM engine + assemble the debug APK, ship as artifact.
+name: MochiArc CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NDK_TAG: r26b
+  SEVENZIP_TAG: "26.06"
+  SEVENZIP_VERSION: "2606"
+
+jobs:
+  # ------------------------------------------------------------------
+  # Job 1: build the 7zz binary (bundled into the APK as an asset)
+  # ------------------------------------------------------------------
+  build-7zz:
+    name: Build 7zz (aarch64)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache NDK
+        id: ndk-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/ndk
+          key: ndk-${{ env.NDK_TAG }}
+
+      - name: Install NDK
+        if: steps.ndk-cache.outputs.cache-hit != 'true'
+        run: |
+          set -e
+          mkdir -p ~/ndk
+          cd ~/ndk
+          curl -fsSL -o ndk.zip "https://dl.google.com/android/repository/android-ndk-${NDK_TAG}-linux.zip"
+          unzip -q ndk.zip
+          rm ndk.zip
+          ls ~/ndk
+
+      - name: Download 7-Zip source
+        run: |
+          set -e
+          curl -fsSL -o 7zsrc.tar.xz "https://github.com/ip7z/7zip/releases/download/${SEVENZIP_TAG}/7z${SEVENZIP_VERSION}-src.tar.xz"
+          mkdir -p 7zsrc
+          tar -xJf 7zsrc.tar.xz -C 7zsrc
+          ls 7zsrc
+
+      - name: Cross-compile 7zz with NDK clang
+        run: |
+          set -e
+          NDK=~/ndk/android-ndk-${NDK_TAG}
+          BIN=$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin
+          SYSROOT=$NDK/sysroot
+          TARGET_FLAGS="--target=aarch64-linux-android24 --sysroot=$SYSROOT -static -static-libc++"
+          COMMON="$TARGET_FLAGS -O2 -DNDEBUG -D_REENTRANT -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE -fPIC -Wall -Wextra"
+          # 7zip makefiles embed "-c -o \$@" into CFLAGS/CXXFLAGS; command-line
+          # variables override the makefile ones, so provide the full flag set.
+          # -Werror is dropped (NDK clang is newer than the project's baseline).
+          cd 7zsrc/CPP/7zip/Bundles/Alone2
+          make -f ../../cmpl_gcc_arm64.mak -j"$(nproc)" \
+            CC="$BIN/aarch64-linux-android24-clang" \
+            CXX="$BIN/aarch64-linux-android24-clang++" \
+            CFLAGS_WARN_WALL="" \
+            CFLAGS="$COMMON -c -o \$@" \
+            CXXFLAGS="$COMMON -std=c++17 -c -o \$@" \
+            LDFLAGS="$TARGET_FLAGS" > build.log 2>&1 || { echo '--- 7zz build failed ---'; tail -n 160 build.log; exit 1; }
+          echo '--- 7zz build ok ---'
+          # out/ lives at the workspace root; from Alone2 we are 5 levels down.
+          WS="$(cd ../../../../../ && pwd)"
+          mkdir -p "$WS/out"
+          cp b/g_arm64/7zz "$WS/out/7zz_arm64"
+          ls -lh "$WS/out/7zz_arm64"
+          file "$WS/out/7zz_arm64" || true
+
+      - name: Upload 7zz artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: 7zz-arm64
+          path: out/7zz_arm64
+          retention-days: 7
+
+  # ------------------------------------------------------------------
+  # Job 2: Android app (engine unit tests + debug APK)
+  # ------------------------------------------------------------------
+  build-app:
+    name: Build app
+    runs-on: ubuntu-latest
+    needs: build-7zz
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: gradle
+
+      - name: Download 7zz binary
+        uses: actions/download-artifact@v4
+        with:
+          name: 7zz-arm64
+          path: app/src/main/assets/7zz
+
+      - name: Make 7zz executable
+        run: chmod +x app/src/main/assets/7zz/7zz_arm64
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Run engine unit tests
+        run: ./gradlew :engine:test --no-daemon
+
+      - name: Assemble debug APK
+        run: ./gradlew :app:assembleDebug --no-daemon
+
+      - name: List built APKs
+        run: ls -lh app/build/outputs/apk/debug/
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: MochiArc-debug
+          path: app/build/outputs/apk/debug/*.apk
+          retention-days: 14
