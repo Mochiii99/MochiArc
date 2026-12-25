@@ -63,7 +63,7 @@ jobs:
           BIN=$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin
           SYSROOT="$NDK/toolchains/llvm/prebuilt/linux-x86_64/sysroot"
           TARGET_FLAGS="--target=aarch64-linux-android24 --sysroot=$SYSROOT -static"
-          COMMON="$TARGET_FLAGS -O2 -DNDEBUG -D_REENTRANT -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE -fPIC -Wall -Wextra"
+          COMMON="$TARGET_FLAGS -march=armv8-a+crypto -O2 -DNDEBUG -D_REENTRANT -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE -fPIC -Wall -Wextra"
           # 7zip makefiles embed "-c -o \$@" into CFLAGS/CXXFLAGS; command-line
           # variables override the makefile ones, so provide the full flag set.
           # -Werror is dropped (NDK clang is newer than the project's baseline).
