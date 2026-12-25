@@ -104,7 +104,7 @@ class ArchiveWorker(
         val kind = runCatching { TaskKind.valueOf(inputData.getString(TaskScheduler.KEY_KIND) ?: "") }
             .getOrDefault(TaskKind.EXTRACT)
         val source = inputData.getString(TaskScheduler.KEY_SOURCE).orEmpty()
-        val password = inputData.getString(TaskScheduler.KEY_PASSWORD).ifBlank { null }
+        val password = inputData.getString(TaskScheduler.KEY_PASSWORD).orEmpty().ifBlank { null }
         val skip = inputData.getBoolean(TaskScheduler.KEY_SKIP, false)
         val dest = inputData.getString(TaskScheduler.KEY_DEST).orEmpty()
         val destTree = inputData.getString(TaskScheduler.KEY_DEST_TREE).orEmpty()

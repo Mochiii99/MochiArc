@@ -3,7 +3,7 @@ package com.mochiarc.app
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
-import andrandroidx.activity.compose.setContent
+import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.SnackbarHostState
@@ -141,7 +141,7 @@ class MainActivity : ComponentActivity() {
         when (val action = IncomingIntents.parse(intent)) {
             is IncomingAction.Inspect -> {
                 detail = action.uri.toString() to action.displayName
-                application.prefs.addRecent(action.uri.toString())
+                (application as MochiArcApp).prefs.addRecent(action.uri.toString())
             }
             is IncomingAction.CreateFromShare -> {
                 createSources = action.uris.map { it.toString() }
