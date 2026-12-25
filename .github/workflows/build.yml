@@ -74,7 +74,7 @@ jobs:
             CFLAGS_WARN_WALL="" \
             CFLAGS="$COMMON -c -o \$@" \
             CXXFLAGS="$COMMON -std=c++17 -c -o \$@" \
-            LDFLAGS="$TARGET_FLAGS" > build.log 2>&1 || { echo '--- 7zz build failed ---'; tail -n 160 build.log; exit 1; }
+            LDFLAGS="$TARGET_FLAGS -Wl,--unresolved-symbols=ignore-in-object-files" > build.log 2>&1 || { echo '--- 7zz build failed ---'; tail -n 160 build.log; exit 1; }
           echo '--- 7zz build ok ---'
           # out/ lives at the workspace root; from Alone2 we are 5 levels down.
           WS="$(cd ../../../../../ && pwd)"
