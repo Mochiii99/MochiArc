@@ -61,7 +61,7 @@ jobs:
           set -e
           NDK=~/ndk/android-ndk-${NDK_TAG}
           BIN=$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin
-          SYSROOT=$NDK/sysroot
+          SYSROOT="$NDK/toolchains/llvm/prebuilt/linux-x86_64/sysroot"
           TARGET_FLAGS="--target=aarch64-linux-android24 --sysroot=$SYSROOT -static"
           COMMON="$TARGET_FLAGS -O2 -DNDEBUG -D_REENTRANT -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE -fPIC -Wall -Wextra"
           # 7zip makefiles embed "-c -o \$@" into CFLAGS/CXXFLAGS; command-line
