@@ -105,9 +105,15 @@ object ZipEngine {
     /** @return "Semua berkas lolos uji integritas" on success, otherwise an error. */
     fun test(zipPath: String, password: String?): String {
         val zf = open(zipPath, password)
+        if (!zf.isValidZipFile) return "Uji integritas gagal: header ZIP tidak valid"
         return try {
-            zf.testZipFile()
-            "Semua berkas lolos uji integritas"
+            val tmp = File(System.getProperty("java.io.tmpdir"), "mochiarc_verify_${System.nanoTime()}")
+            try {
+                zf.extractAll(tmp.absolutePath)
+                "Semua berkas lolos uji integritas"
+            } finally {
+                tmp.deleteRecursively()
+            }
         } catch (e: ZipException) {
             "Uji integritas gagal: ${firstLine(e)}"
         }

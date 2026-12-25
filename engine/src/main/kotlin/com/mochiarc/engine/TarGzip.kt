@@ -61,10 +61,8 @@ object TarGzip {
                             val targetPath = reader.symlinkTarget()
                             out.delete()
                             if (targetPath != null) {
-                                val resolved = if (File(targetPath).isAbsolute) targetPath.toPath()
-                                else out.toPath().parent?.resolve(targetPath) ?: targetPath.toPath()
                                 try {
-                                    Files.createSymbolicLink(out.toPath(), resolved)
+                                    Files.createSymbolicLink(out.toPath(), java.io.File(targetPath).toPath())
                                 } catch (_: Exception) {
                                     // Simbolik link tidak didukung oleh sistem berkas ini.
                                 }
@@ -131,6 +129,8 @@ object TarGzip {
  * in 64 KB chunks so large members do not end up in memory.
  */
 class TarReader(input: InputStream) {
+
+    private const val BLOCK = 512
 
     private val dis = DataInputStream(input)
     private val head = ByteArray(BLOCK)

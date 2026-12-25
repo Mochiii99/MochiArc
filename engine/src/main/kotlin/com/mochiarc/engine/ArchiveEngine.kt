@@ -61,7 +61,7 @@ class ArchiveEngine(
                 val sevenZ = requireSevenZ()
                 // 7zz writes multi-volume sets next to the output file.
                 val r = sevenZ.create(outPath, sources, opts, listener, token)
-                if (r == null && opts.splitBytes != null) copySideVolumes(outPath)
+                if (r == null && opts.splitBytes != null) copySideVolumes(outPath, File(outPath).parentFile ?: workDir)
                 r
             }
         }
@@ -71,12 +71,12 @@ class ArchiveEngine(
     fun copySideVolumes(baseArchive: String, targetDir: File) {
         val dir = File(baseArchive).parentFile ?: return
         val base = File(baseArchive).name
-        for (f in dir.listFiles() ?: continue) {
+        for (f in dir.listFiles() ?: emptyArray()) {
             val n = f.name.lowercase()
-            if (f.isFile && (n.contains(".v") && n != base.lowercase()) ||
-                n.endsWith(".z01") || n.contains(".part")
+            if (f.isFile && f.name != base &&
+                ((n.contains(".v") && n != base.lowercase()) ||
+                    n.endsWith(".z01") || n.contains(".part"))
             ) {
-                if (f.name == base) continue
                 f.copyTo(File(targetDir, f.name), overwrite = true)
             }
         }

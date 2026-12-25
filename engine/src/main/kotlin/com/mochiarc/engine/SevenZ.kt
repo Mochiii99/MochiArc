@@ -11,19 +11,15 @@ import java.util.concurrent.TimeUnit
 class SevenZBackend(private val binary: File) {
 
     /** Probes the binary; false when missing, not executable, or aborting. */
-    fun isAvailable(): Boolean = try {
-        runCommand(listOf("i"), null, null, 8_000).code == 0
-    } catch (e: Exception) {
-        false
-    }
-
     fun version(): String? = try {
         val r = runCommand(listOf("i"), null, null, 8_000)
-        if (r.code != 0) return null
-        r.out.lineSequence().firstOrNull()?.substringAfter("7-Zip ", "7-Zip")?.trim()
+        if (r.code != 0) null
+        else r.out.lineSequence().firstOrNull()?.substringAfter("7-Zip ", "7-Zip")?.trim()
     } catch (e: Exception) {
         null
     }
+
+    fun isAvailable(): Boolean = version() != null
 
     /** Lists entries via `l -slt` (machine readable key=value blocks). */
     fun list(archive: String, password: String?, token: CancelToken?): ArchiveInfo {
