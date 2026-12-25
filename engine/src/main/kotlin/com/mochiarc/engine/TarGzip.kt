@@ -9,6 +9,9 @@ import java.io.InputStream
 import java.nio.file.Files
 import java.util.zip.GZIPInputStream
 
+/** Tar block size shared by [TarGzip] and [TarReader]. */
+private const val BLOCK = 512
+
 /**
  * Pure-Kotlin reader for `.tar`, `.tar.gz`/`.tgz` and single-file `.gz`.
  * Covers the USTAR + GNU/PAX subset common in practice (regular files,
@@ -16,8 +19,6 @@ import java.util.zip.GZIPInputStream
  * creation routes through 7zz.
  */
 object TarGzip {
-
-    private const val BLOCK = 512
 
     fun list(path: String): ArchiveInfo {
         open(path).use { input ->
