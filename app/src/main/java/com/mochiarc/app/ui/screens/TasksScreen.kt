@@ -75,8 +75,8 @@ fun TasksScreen(
                 TaskCard(task, null, {
                     if (task.state == TaskState.FAILED || task.state == TaskState.CANCELLED) {
                         onResume(task.id)
-                    } else if (task.kind.name == "CREATE" && !task.dest.isNullOrBlank()) {
-                        onShareResult(task.dest)
+                    } else if (task.kind.name == "CREATE" && task.dest != null) {
+                        task.dest?.let { onShareResult(it) }
                     }
                 })
             }

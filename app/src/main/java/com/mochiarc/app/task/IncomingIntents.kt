@@ -23,14 +23,14 @@ object IncomingIntents {
             android.content.Intent.ACTION_SEND_MULTIPLE -> {
                 val uris = (extras ?: emptyList()) + listOfNotNull(single)
                 if (uris.isEmpty()) null
-                else CreateFromShare(uris.distinct(), uris.map { nameOf(it) })
+                else IncomingAction.CreateFromShare(uris.distinct(), uris.map { nameOf(it) })
             }
             android.content.Intent.ACTION_VIEW -> {
                 val uri = single ?: return null
                 val here = intent.getBooleanExtra(EXTRA_EXTRACT_HERE, false)
                 val folder = intent.getStringExtra(EXTRA_FOLDER_URI)?.let { runCatching { Uri.parse(it) }.getOrNull() }
-                if (here) ExtractHere(uri, nameOf(uri), folder)
-                else Inspect(uri, nameOf(uri))
+                if (here) IncomingAction.ExtractHere(uri, nameOf(uri), folder)
+                else IncomingAction.Inspect(uri, nameOf(uri))
             }
             else -> null
         }

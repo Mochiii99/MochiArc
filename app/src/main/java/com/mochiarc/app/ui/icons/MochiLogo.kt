@@ -85,7 +85,7 @@ fun MochiLogoImage(
     tint: Color? = null,
 ) {
     Image(
-        painter = rememberVectorPainter(vector()),
+        painter = rememberVectorPainter(MochiLogo.vector()),
         contentDescription = contentDescription,
         modifier = modifier,
         colorFilter = tint?.let { ColorFilter.tint(it) },

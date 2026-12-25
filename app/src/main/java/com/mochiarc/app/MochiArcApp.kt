@@ -50,8 +50,8 @@ class MochiArcApp : Application(), Configuration.Provider {
         createNotificationChannels()
     }
 
-    override fun getWorkManagerConfiguration(): Configuration =
-        Configuration.Builder()
+    override val workManagerConfiguration: Configuration
+        get() = Configuration.Builder()
             .setMinimumLoggingLevel(android.util.Log.INFO)
             .build()
 

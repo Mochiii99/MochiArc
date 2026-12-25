@@ -1,6 +1,8 @@
 package com.mochiarc.app.task
 
+import android.app.Notification
 import android.content.Context
+import com.mochiarc.app.R
 import android.net.Uri
 import androidx.documentfile.provider.DocumentFile
 import androidx.work.CoroutineWorker
@@ -90,7 +92,8 @@ class ArchiveWorker(
 
     private val app get() = applicationContext as MochiArcApp
     private val store get() = app.taskStore
-    private val id get() = inputData.getString(TaskScheduler.KEY_ID) ?: id.toString()
+    private val id: String
+        get() = inputData.getString(TaskScheduler.KEY_ID) ?: super.toString()
     private val token = CancelToken()
 
     override suspend fun getForegroundInfo(): ForegroundInfo =
@@ -122,7 +125,7 @@ class ArchiveWorker(
                     else app.engine.extract(
                         localFile.absolutePath, target, password, null,
                         skip, listener, token,
-                    )
+                    ).orEmpty()
                 }
                 TaskKind.CREATE -> doCreate(listener)
                 TaskKind.TEST -> {
@@ -140,7 +143,7 @@ class ArchiveWorker(
                     if (localFile == null) "Berkas arsip tidak ditemukan"
                     else app.engine.repair(
                         localFile.absolutePath, target, password, listener, token,
-                    )
+                    ).orEmpty()
                 }
             }
         } catch (e: Exception) {
@@ -180,10 +183,10 @@ class ArchiveWorker(
         val out = inputData.getString(TaskScheduler.KEY_DEST).orEmpty()
         val sources = inputData.getString(TaskScheduler.KEY_SOURCE).orEmpty()
             .split('\n').filter { it.isNotBlank() }
-        val format = inputData.getString(TaskScheduler.KEY_FORMAT).ifBlank { "7z" }
+        val format = inputData.getString(TaskScheduler.KEY_FORMAT).orEmpty().ifBlank { "7z" }
         val level = inputData.getInt(TaskScheduler.KEY_LEVEL, 5)
         val split = inputData.getLong(TaskScheduler.KEY_SPLIT, 0L).takeIf { it > 0L }
-        val password = inputData.getString(TaskScheduler.KEY_PASSWORD).ifBlank { null }
+        val password = inputData.getString(TaskScheduler.KEY_PASSWORD).orEmpty().ifBlank { null }
         val headers = inputData.getBoolean(TaskScheduler.KEY_ENCRYPT_HEADERS, true)
         val opts = CreateOptions(format, level, password, headers, split)
         val targetFile = File(out)
